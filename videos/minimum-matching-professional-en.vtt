@@ -1,0 +1,874 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.847
+Hi, I'm Shi Feng.
+
+2
+00:00:01.920 --> 00:00:05.840
+In this video, we will talk about minimum perfect matching problem.
+
+3
+00:00:06.420 --> 00:00:11.300
+In particular, I want to share the main result and the ideas from this paper.
+
+4
+00:00:11.800 --> 00:00:15.540
+It studies the variance of the minimum perfect matching cost.
+
+5
+00:00:16.260 --> 00:00:19.660
+I will explain the result and the intuition behind its proof.
+
+6
+00:00:20.400 --> 00:00:25.240
+The later intuition assumes some familiarity with standard probability tools,
+
+7
+00:00:25.240 --> 00:00:29.820
+including the Efron–Stein inequality and the law of total variance.
+
+8
+00:00:30.800 --> 00:00:36.760
+Familiarity with the Poincaré inequality is helpful, but not required to understand the intuition.
+
+9
+00:00:38.080 --> 00:00:39.220
+Here is the setup.
+
+10
+00:00:39.900 --> 00:00:47.900
+Consider an even number n of points, sampled independently and uniformly in a unit square with side length 1.
+
+11
+00:00:48.500 --> 00:00:56.380
+Our goal is to pair the points so that every point has exactly one partner and the total pairing distance is minimized.
+
+12
+00:00:57.480 --> 00:01:02.880
+This means n/2 disjoint pairs, with nobody left out or used twice.
+
+13
+00:01:04.060 --> 00:01:10.300
+The left picture is a valid pairing, though not optimal: one hundred points form fifty pairs.
+
+14
+00:01:11.060 --> 00:01:12.740
+The right picture is not valid.
+
+15
+00:01:13.380 --> 00:01:16.800
+The red points have no partner because their connection is missing.
+
+16
+00:01:17.620 --> 00:01:22.380
+The orange points each have two partners because an extra connection was added.
+
+17
+00:01:23.040 --> 00:01:24.820
+Either problem breaks the rule.
+
+18
+00:01:25.940 --> 00:01:27.680
+Let’s define the problem clearly.
+
+19
+00:01:28.480 --> 00:01:31.900
+Let X₁, …, Xₙ be the n random points.
+
+20
+00:01:32.480 --> 00:01:35.980
+We write Hₙ for the minimum total pairing cost.
+
+21
+00:01:36.520 --> 00:01:45.180
+In the formula, M represents a valid pairing of the indices 1, …, n: it groups them into disjoint unordered pairs.
+
+22
+00:01:45.180 --> 00:01:53.920
+Here d(Xᵢ, Xⱼ) is the distance between the two points, using ordinary Euclidean distance in our square.
+
+23
+00:01:54.760 --> 00:01:56.760
+The sum counts each pair once.
+
+24
+00:01:57.520 --> 00:01:59.900
+The minimum chooses the best way of pairing.
+
+25
+00:02:00.700 --> 00:02:03.360
+Here n is the total number of points.
+
+26
+00:02:04.060 --> 00:02:07.520
+The picture shows the optimal pairing for these locations.
+
+27
+00:02:08.400 --> 00:02:13.400
+For the one hundred points shown here, the minimum total pairing cost is about 3.364.
+
+28
+00:02:15.200 --> 00:02:18.920
+The same questions can also be asked in higher dimensions.
+
+29
+00:02:19.740 --> 00:02:22.300
+The square becomes the cube in three dimensions.
+
+30
+00:02:23.160 --> 00:02:32.300
+More generally, we use the d-dimensional unit cube, written [0, 1]ᵈ: every coordinate lies between zero and one.
+
+31
+00:02:33.120 --> 00:02:38.080
+We again sample an even number n of points, independently and uniformly.
+
+32
+00:02:38.880 --> 00:02:40.100
+The goal is unchanged.
+
+33
+00:02:40.980 --> 00:02:45.020
+Divide the points into pairs and minimize the sum of Euclidean distances.
+
+34
+00:02:46.020 --> 00:02:48.080
+We still call the minimum Hₙ.
+
+35
+00:02:48.580 --> 00:02:52.480
+We will consider dimensions d ≥ 2.
+
+36
+00:02:52.980 --> 00:02:55.080
+Higher dimensions are hard to visualize.
+
+37
+00:02:55.620 --> 00:03:02.300
+So from here on we will use two-dimensional pictures, while keeping d in the formulas for the general dimensions.
+
+38
+00:03:02.980 --> 00:03:09.360
+Because the point locations are random, the minimum matching cost Hₙ is also random.
+
+39
+00:03:10.080 --> 00:03:12.900
+Now let the number of points become large.
+
+40
+00:03:13.580 --> 00:03:14.960
+We ask three questions.
+
+41
+00:03:16.040 --> 00:03:20.820
+How does the expectation, or average cost, depend on the number of points?
+
+42
+00:03:21.920 --> 00:03:26.240
+How large is the spread around the average, measured by the variance?
+
+43
+00:03:27.440 --> 00:03:33.740
+And after subtracting the average and rescaling the fluctuations, is there a limiting distribution?
+
+44
+00:03:35.140 --> 00:03:36.880
+Let’s first look at the expectation.
+
+45
+00:03:38.440 --> 00:03:43.420
+Choose one point and ask: how far away is the nearest other point?
+
+46
+00:03:44.540 --> 00:03:50.180
+In a fixed dimension d, a ball of radius r has volume of order rᵈ.
+
+47
+00:03:52.040 --> 00:04:01.880
+Among n uniform points, we expect about n rᵈ others in that neighborhood, up to dimension-dependent constants.
+
+48
+00:04:03.140 --> 00:04:09.040
+The first neighbor appears when this count is of order one, suggesting distance n⁻¹⁄ᵈ.
+
+49
+00:04:12.000 --> 00:04:14.060
+There are n/2 pairs.
+
+50
+00:04:15.000 --> 00:04:20.340
+Multiplying by this nearest-neighbor scale suggests total cost of order n⁽¹⁻¹⁄ᵈ⁾.
+
+51
+00:04:24.240 --> 00:04:32.160
+This is a scale heuristic, not a matching algorithm: choosing everyone’s nearest neighbor need not give a valid pairing.
+
+52
+00:04:32.160 --> 00:04:45.860
+Classical results confirm the exponent: the expectation is asymptotic to β_d n⁽¹⁻¹⁄ᵈ⁾, for some positive constant β_d.
+
+53
+00:04:46.880 --> 00:04:48.200
+Next, the variance.
+
+54
+00:04:49.300 --> 00:04:53.900
+In dimension two, Rhee's upper bound grows like (log n)².
+
+55
+00:04:53.900 --> 00:05:02.720
+In higher dimensions, Talagrand obtained n⁽¹⁻²⁄ᵈ⁾ with an extra logarithmic factor.
+
+56
+00:05:03.840 --> 00:05:15.840
+Our paper removes those losses: the variance is at most C d n⁽¹⁻²⁄ᵈ⁾, with C independent of n and d.
+
+57
+00:05:15.840 --> 00:05:24.120
+In the square, substituting d = 2 into the formula gives a variance bounded by a constant C.
+
+58
+00:05:25.120 --> 00:05:36.900
+The predicted lower bound is c_d n⁽¹⁻²⁄ᵈ⁾, with c_d > 0, matching the upper-bound order for each fixed dimension.
+
+59
+00:05:37.820 --> 00:05:41.140
+There is an interesting story behind the lower bound.
+
+60
+00:05:41.140 --> 00:05:49.020
+In Talagrand’s paper, he suggested the lower bound as an exercise, explicitly noting that it was unchecked.
+
+61
+00:05:50.140 --> 00:05:57.260
+Later, Chatterjee listed a tight lower bound for matching fluctuations with uniform points as an open problem.
+
+62
+00:05:58.140 --> 00:06:01.580
+In this project, we focus only on the upper bound.
+
+63
+00:06:02.125 --> 00:06:04.245
+What about the shape of the limiting distribution?
+
+64
+00:06:05.205 --> 00:06:08.265
+The limiting distribution remains open for this model.
+
+65
+00:06:08.985 --> 00:06:13.145
+My guess is a standard Gaussian limit, shown here as a conjecture.
+
+66
+00:06:13.985 --> 00:06:20.965
+The simulation on the right also supports this guess: the standardized matching costs look close to a Gaussian distribution.
+
+67
+00:06:21.905 --> 00:06:24.505
+I won’t explain the reason behind this guess here,
+
+68
+00:06:24.765 --> 00:06:29.645
+because it would involve several abstract ideas and predictions that have not been validated.
+
+69
+00:06:29.645 --> 00:06:32.865
+If you are interested in exploring this further,
+
+70
+00:06:33.445 --> 00:06:39.765
+I encourage you to read my paper on quadratic matching on the flat torus in dimensions d > 5.
+
+71
+00:06:40.325 --> 00:06:46.025
+It explains the properties and estimates needed to prove the central limit theorem in a related model.
+
+72
+00:06:46.845 --> 00:06:49.865
+For the rest of the video, we will focus on the variance.
+
+73
+00:06:50.565 --> 00:06:54.905
+For simplicity, fix dimension d and study dependence on n.
+
+74
+00:06:54.905 --> 00:07:03.565
+Our goal is an upper bound C_d n⁽¹⁻²⁄ᵈ⁾, where C_d may depend on d.
+
+75
+00:07:04.265 --> 00:07:06.685
+First, try the Efron–Stein inequality.
+
+76
+00:07:07.465 --> 00:07:15.145
+Replace Xᵢ by an independent uniform point Xᵢ′, as shown in the picture, leaving the other points fixed.
+
+77
+00:07:15.885 --> 00:07:18.005
+Call the new minimum Hₙ⁽ⁱ⁾.
+
+78
+00:07:18.005 --> 00:07:27.505
+The Efron–Stein inequality tells us that the variance is bounded by one half of the sum of the expected squared changes in the minimum cost,
+
+79
+00:07:27.505 --> 00:07:30.445
+over all n possible point replacements.
+
+80
+00:07:31.185 --> 00:07:33.805
+Keep the old partner and every other pair.
+
+81
+00:07:34.525 --> 00:07:41.625
+The triangle inequality bounds the new edge by the old edge plus the displacement from Xᵢ to Xᵢ′.
+
+82
+00:07:42.205 --> 00:07:45.985
+The new optimum is no more expensive than this pairing cost.
+
+83
+00:07:46.785 --> 00:07:49.445
+Starting from the new optimum gives the reverse bound.
+
+84
+00:07:49.945 --> 00:07:54.985
+Therefore, the absolute cost change is at most d(Xᵢ, Xᵢ′).
+
+85
+00:07:55.485 --> 00:08:01.925
+This gives us a bound of C_d n, which is larger than the target bound C_d n⁽¹⁻²⁄ᵈ⁾.
+
+86
+00:08:04.945 --> 00:08:07.065
+Now let me explain our method.
+
+87
+00:08:07.605 --> 00:08:14.785
+We begin by partitioning the unit cube into equal cubical cells, choosing the number of cells to be of order n.
+
+88
+00:08:15.065 --> 00:08:20.005
+The total volume is one, so each cell has volume of order 1/n.
+
+89
+00:08:20.765 --> 00:08:24.885
+Taking the d-th root, its side length ℓ is of order n⁻¹⁄ᵈ.
+
+90
+00:08:27.565 --> 00:08:32.805
+Our goal is to show that the variance of Hₙ is at most C_d nℓ².
+
+91
+00:08:34.525 --> 00:08:40.505
+For visualization, we use a three-by-three partition of the square, with the same hundred points.
+
+92
+00:08:41.165 --> 00:08:46.065
+Label the cells from left to right, row by row, starting from the upper left side.
+
+93
+00:08:46.645 --> 00:08:49.305
+Now we count the number of points in each cell.
+
+94
+00:08:49.745 --> 00:08:55.825
+For example, the first cell, C₁, has sixteen points, so K₁ = 16.
+
+95
+00:08:56.405 --> 00:08:58.145
+Every row gives one count.
+
+96
+00:08:58.645 --> 00:09:01.065
+Put the nine counts back into their cells.
+
+97
+00:09:01.645 --> 00:09:08.085
+Together they form K, read from left to right, row by row, starting from the upper left.
+
+98
+00:09:08.705 --> 00:09:12.425
+Each Kⱼ counts the number of points in cell Cⱼ.
+
+99
+00:09:12.845 --> 00:09:17.445
+Write q for the number of cells; here q = 9.
+
+100
+00:09:18.025 --> 00:09:22.725
+Every entry is a nonnegative integer, and the entries sum to n.
+
+101
+00:09:23.165 --> 00:09:32.105
+Because the points are sampled independently and each cell has probability 1/q, K has the multinomial law shown below.
+
+102
+00:09:33.005 --> 00:09:37.585
+Now condition on a particular count vector K = k.
+
+103
+00:09:37.925 --> 00:09:39.685
+How can we generate the points?
+
+104
+00:09:40.505 --> 00:09:44.465
+Start with empty cells, and keep the prescribed counts fixed.
+
+105
+00:09:45.265 --> 00:09:49.865
+In the first cell, sample k₁ positions independently and uniformly.
+
+106
+00:09:50.785 --> 00:09:57.045
+Then do the same in the second cell, with k₂ points, and continue through the cells row by row.
+
+107
+00:09:57.665 --> 00:09:59.865
+Watch the cells fill one by one.
+
+108
+00:10:00.405 --> 00:10:05.825
+Keep the points already sampled, and sample the next cell independently of all the others.
+
+109
+00:10:05.825 --> 00:10:13.125
+In our example, the nine counts add up to one hundred, so the completed picture has one hundred points.
+
+110
+00:10:13.905 --> 00:10:17.765
+This generates the conditional point configuration with the given counts.
+
+111
+00:10:18.500 --> 00:10:26.140
+Now apply the Efron–Stein inequality to the independent within-cell samples, with the count vector K fixed.
+
+112
+00:10:26.800 --> 00:10:30.620
+Resample Xᵢ inside its cell to obtain Xᵢ′.
+
+113
+00:10:31.320 --> 00:10:34.540
+Watch the partner move inside and outside the cell.
+
+114
+00:10:35.140 --> 00:10:39.420
+Wherever it lies, the triangle inequality gives the same comparison.
+
+115
+00:10:40.500 --> 00:10:42.760
+Keep that partner and every other pair.
+
+116
+00:10:42.760 --> 00:10:50.100
+The new pairing cost is at most the old pairing cost plus the distance between Xᵢ and Xᵢ′.
+
+117
+00:10:51.060 --> 00:10:55.260
+The new optimum is no more expensive than this comparison pairing.
+
+118
+00:10:55.880 --> 00:10:59.100
+Starting from the new optimum gives the reverse bound.
+
+119
+00:10:59.920 --> 00:11:04.540
+For optimal total pairing cost, the absolute difference between the old
+
+120
+00:11:04.540 --> 00:11:12.140
+and new pairing is at most the displacement, bounded by the cell diameter √d times ℓ.
+
+121
+00:11:13.360 --> 00:11:18.820
+Efron–Stein sums the conditional expected squared distances over all n resamplings.
+
+122
+00:11:19.460 --> 00:11:26.500
+Each squared change is at most dℓ², so the variance is bounded by the target scale.
+
+123
+00:11:27.220 --> 00:11:31.500
+The conditional variance bound suggests using the law of total variance.
+
+124
+00:11:32.080 --> 00:11:33.700
+It separates two effects.
+
+125
+00:11:33.700 --> 00:11:40.140
+The variance of the conditional mean comes first, and the expected conditional variance second.
+
+126
+00:11:40.880 --> 00:11:48.840
+We bounded the second term by C_d nℓ² in the previous argument, so it remains to bound the first.
+
+127
+00:11:49.240 --> 00:11:54.300
+The first term can be viewed as the variance of a function on the count state space.
+
+128
+00:11:54.920 --> 00:12:00.240
+The count states are nonnegative integer vectors with q entries summing to n.
+
+129
+00:12:00.700 --> 00:12:05.700
+Their law π is multinomial, with cell probabilities 1/q.
+
+130
+00:12:06.460 --> 00:12:11.980
+Define f(k) to be the expected pairing cost given the count vector to be k.
+
+131
+00:12:12.440 --> 00:12:16.720
+The first term is the variance of f under the multinomial law.
+
+132
+00:12:17.180 --> 00:12:24.380
+We seek a variance bound of C_d nℓ² for this function on the multinomial count space.
+
+133
+00:12:25.320 --> 00:12:29.940
+A standard way to bound the variance of a function is through a Poincaré inequality.
+
+134
+00:12:30.940 --> 00:12:35.700
+In this approach, the inequality is associated with a choice of dynamics.
+
+135
+00:12:36.440 --> 00:12:42.440
+For example, Langevin dynamics in Euclidean space or Glauber dynamics on the Boolean cube.
+
+136
+00:12:42.980 --> 00:12:49.080
+Here, a random walk on the count state space can be visualized by moving points between the cells.
+
+137
+00:12:49.080 --> 00:12:53.720
+Our strategy is the chain of two inequalities on the slide.
+
+138
+00:12:54.400 --> 00:12:57.100
+The middle quantity is called the Dirichlet energy.
+
+139
+00:12:58.020 --> 00:13:06.640
+The takeaway is that the Poincaré inequality turns our variance-bound problem into finding a suitable random walk on the count states.
+
+140
+00:13:07.320 --> 00:13:14.440
+Its stationary distribution should be the multinomial law, and it should satisfy the two inequalities shown here.
+
+141
+00:13:14.820 --> 00:13:18.480
+What do the two inequalities require of our random walk?
+
+142
+00:13:19.240 --> 00:13:27.200
+For the first, we want to allow as many transitions as possible, so the walk can spread efficiently through the count space.
+
+143
+00:13:27.820 --> 00:13:32.980
+For the second, we want each allowed transition to change f only a little.
+
+144
+00:13:33.680 --> 00:13:38.980
+Here f(k) is the average pairing cost with the counts fixed to be k.
+
+145
+00:13:39.960 --> 00:13:45.640
+The picture shows one candidate move: transfer a point from the first cell to the second.
+
+146
+00:13:45.640 --> 00:13:52.700
+This subtracts one from the first coordinate of k and adds one in the second coordinate of k.
+
+147
+00:13:53.180 --> 00:13:59.300
+If f(k) and f(k′) are close, we allow this transition for the random walk.
+
+148
+00:13:59.920 --> 00:14:11.980
+Our goal is to find as many transitions from k to k′ as possible for which |f(k)-f(k′)| is at most C_dℓ.
+
+149
+00:14:12.600 --> 00:14:15.700
+Let’s explore which transitions work.
+
+150
+00:14:16.660 --> 00:14:22.640
+The first transition is to move one point from cell Cᵢ to a neighboring cell Cⱼ.
+
+151
+00:14:22.960 --> 00:14:33.020
+This subtracts one from the ith coordinate of k and adds one to its jth coordinate, giving k′ = k-eᵢ+eⱼ.
+
+152
+00:14:33.460 --> 00:14:41.360
+With the counts fixed, choose a point x in Cᵢ and redraw it in Cⱼ, written as x′.
+
+153
+00:14:42.520 --> 00:14:45.700
+The original partner z of x can lie anywhere.
+
+154
+00:14:46.260 --> 00:14:50.580
+Start from an optimal pairing and keep that partner and all other pairs.
+
+155
+00:14:51.540 --> 00:14:56.040
+As the point moves from x to x′, only this edge changes.
+
+156
+00:14:56.780 --> 00:15:03.620
+The triangle inequality bounds the new edge by the old edge plus the displacement between x and x′.
+
+157
+00:15:04.740 --> 00:15:08.420
+The new optimum costs no more than this comparison pairing.
+
+158
+00:15:09.220 --> 00:15:12.480
+Starting from the new optimum gives the reverse bound.
+
+159
+00:15:13.080 --> 00:15:17.280
+So the absolute change in optimal cost is at most the displacement.
+
+160
+00:15:18.060 --> 00:15:24.120
+This displacement is at most C_dℓ, regardless of where the partner lies.
+
+161
+00:15:24.820 --> 00:15:31.020
+Finally, averaging over all coupled configurations gives the difference between f(k′)
+
+162
+00:15:31.540 --> 00:15:37.260
+and f(k) at most C_dℓ, which is small at the target scale.
+
+163
+00:15:37.750 --> 00:15:44.470
+We can therefore allow the random walk to transfer one count between any two neighboring cells that share a side.
+
+164
+00:15:45.150 --> 00:15:47.510
+Watch the points move, one at a time.
+
+165
+00:15:48.150 --> 00:15:50.670
+Whenever a point arrives in the neighboring cell,
+
+166
+00:15:51.090 --> 00:15:56.130
+the source count decreases by one and the destination count increases by one.
+
+167
+00:15:56.770 --> 00:15:58.450
+All the other counts stay unchanged.
+
+168
+00:15:59.530 --> 00:16:02.030
+The walk then continues from this new configuration.
+
+169
+00:16:03.130 --> 00:16:06.570
+The total number of points remains one hundred throughout.
+
+170
+00:16:07.410 --> 00:16:12.770
+The preceding triangle argument bounds the change in expected pairing cost by C_dℓ.
+
+171
+00:16:14.210 --> 00:16:18.410
+This neighboring move gives us a useful local transition for the walk.
+
+172
+00:16:19.230 --> 00:16:21.830
+The second type of transition is less obvious.
+
+173
+00:16:22.550 --> 00:16:23.630
+It is the pair move.
+
+174
+00:16:24.290 --> 00:16:28.090
+Consider two cells, no matter how far apart they are.
+
+175
+00:16:28.510 --> 00:16:36.030
+Choose two points in the source cell Cᵢ, and redraw them independently and uniformly in another cell Cⱼ.
+
+176
+00:16:36.670 --> 00:16:41.830
+The source count decreases by two, and the destination count increases by two.
+
+177
+00:16:42.570 --> 00:16:46.850
+First, suppose these points are paired together in the original optimum.
+
+178
+00:16:47.710 --> 00:16:52.010
+Move them together and keep them paired, leaving every other pair unchanged.
+
+179
+00:16:53.050 --> 00:16:55.430
+The long travel is not a matching edge.
+
+180
+00:16:55.990 --> 00:16:58.610
+We simply replace one short edge by another.
+
+181
+00:16:58.610 --> 00:17:04.530
+The absolute change in this comparison cost is the absolute difference between the old
+
+182
+00:17:04.530 --> 00:17:09.110
+and the new edge distance, bounded by their sum and hence by C_dℓ.
+
+183
+00:17:10.730 --> 00:17:17.430
+The new optimum costs no more than this comparison, so this controls its possible increase in this case.
+
+184
+00:17:18.130 --> 00:17:23.390
+Now, suppose the two selected points have different partners, a and b.
+
+185
+00:17:23.390 --> 00:17:28.090
+Redraw the points independently and uniformly in the distant cell.
+
+186
+00:17:28.710 --> 00:17:33.550
+For the new pairing, you connect the old partners and pair the two new points.
+
+187
+00:17:34.130 --> 00:17:35.830
+All other pairs stay unchanged.
+
+188
+00:17:36.930 --> 00:17:39.030
+Watch the path through the two old points.
+
+189
+00:17:39.710 --> 00:17:42.310
+By the triangle inequality on the left image,
+
+190
+00:17:42.770 --> 00:17:49.950
+the new edge costs at most the two old edges plus the distance between the two points x₁, x₂.
+
+191
+00:17:50.230 --> 00:17:56.390
+The possible increase in the optimal cost is therefore at most the distance between x₁,
+
+192
+00:17:56.530 --> 00:18:02.050
+x₂ plus the distance between y₁, y₂, which is at most C_dℓ.
+
+193
+00:18:03.650 --> 00:18:05.930
+Both pairing cases are now covered.
+
+194
+00:18:06.550 --> 00:18:11.690
+Start from the new optimum and apply whichever case fits to bound the opposite change.
+
+195
+00:18:12.350 --> 00:18:16.450
+This gives the same bound on the absolute difference of the optimal costs.
+
+196
+00:18:17.390 --> 00:18:25.250
+Finally, averaging over coupled configurations gives the target bound on the difference between f(k′) and f(k).
+
+197
+00:18:26.030 --> 00:18:28.570
+The distance between the cells never enters.
+
+198
+00:18:29.050 --> 00:18:35.810
+Therefore, we can allow the random walk to move two points together from one cell to another cell.
+
+199
+00:18:36.370 --> 00:18:41.750
+Watch each highlighted pair leave its source cell and arrive together in the destination.
+
+200
+00:18:41.750 --> 00:18:48.370
+The source count decreases by two, and the destination count increases by two.
+
+201
+00:18:48.950 --> 00:18:50.970
+Every other count stays unchanged.
+
+202
+00:18:52.030 --> 00:18:55.690
+The source and target cells can be neighboring or far apart.
+
+203
+00:18:56.390 --> 00:19:02.730
+The previous argument shows that this transition changes f by at most the cell size.
+
+204
+00:19:03.070 --> 00:19:06.610
+It does not depend on how far apart the two cells are.
+
+205
+00:19:06.610 --> 00:19:12.870
+Such transitions are allowed whenever the source cell contains at least two points.
+
+206
+00:19:13.630 --> 00:19:17.670
+Now combine the two types of transitions into the random walk.
+
+207
+00:19:18.270 --> 00:19:24.530
+One point can move to a neighboring cell, and two points can move together to any other cell.
+
+208
+00:19:25.230 --> 00:19:32.110
+With the partition described here, the paper shows the random walk shown in the image mixes fast enough
+
+209
+00:19:32.110 --> 00:19:39.110
+to give the Poincaré inequality, with a constant independent of n, which gives the first inequality.
+
+210
+00:19:40.330 --> 00:19:47.210
+The small change in f at each allowed transition gives the second inequality, which finishes the proof.
+
+211
+00:19:48.050 --> 00:19:51.950
+This video is meant to convey intuition and heuristics.
+
+212
+00:19:52.630 --> 00:19:56.510
+Many objects and steps have only been described informally,
+
+213
+00:19:56.630 --> 00:20:01.690
+and we have skipped many details, so some connections may still feel abstract.
+
+214
+00:20:02.530 --> 00:20:06.190
+For example, what are the transition rates of the random walk,
+
+215
+00:20:06.450 --> 00:20:10.710
+and why is the multinomial distribution its stationary distribution?
+
+216
+00:20:11.610 --> 00:20:17.570
+For more detailed intuition, I encourage you to read the proof-strategy section in the paper.
+
+217
+00:20:18.190 --> 00:20:23.310
+For the full argument, especially how the combined walk gives the Poincaré inequality,
+
+218
+00:20:24.290 --> 00:20:26.710
+please see the detailed proofs in the paper.
+

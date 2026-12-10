@@ -1,11 +1,11 @@
 // Caption-safe areas checked against fully revealed slides and intermediate animations.
 // Coordinates: [left, top, width, height], as percentages of the video image.
 window.videoCaptionLayouts = {
-  "minimum-perfect-matching.mp4": [
+  "Minimum-perfect-matching-professional-clone-complete.mp4": [
     {
       "slide": "MPM-01",
       "start": 0.0,
-      "end": 6.307,
+      "end": 6.25,
       "regions": [
         [
           5,
@@ -17,8 +17,8 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-01A",
-      "start": 6.307,
-      "end": 36.858,
+      "start": 6.25,
+      "end": 37.5,
       "regions": [
         [
           5,
@@ -30,33 +30,26 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-02",
-      "start": 36.858,
-      "end": 81.942,
+      "start": 37.5,
+      "end": 85.625,
       "regions": []
     },
     {
       "slide": "MPM-03",
-      "start": 81.942,
-      "end": 132.349,
-      "regions": [
-        [
-          53,
-          73,
-          42,
-          23
-        ]
-      ]
+      "start": 85.625,
+      "end": 139.41666666666666,
+      "regions": []
     },
     {
       "slide": "MPM-03B",
-      "start": 132.349,
-      "end": 174.524,
+      "start": 139.41666666666666,
+      "end": 182.66666666666666,
       "regions": []
     },
     {
       "slide": "MPM-03A",
-      "start": 174.524,
-      "end": 203.82,
+      "start": 182.66666666666666,
+      "end": 214.66666666666666,
       "regions": [
         [
           5,
@@ -68,32 +61,32 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-04",
-      "start": 203.82,
-      "end": 267.476,
+      "start": 214.66666666666666,
+      "end": 286.625,
       "regions": []
     },
     {
       "slide": "MPM-05",
-      "start": 267.476,
-      "end": 335.615,
+      "start": 286.625,
+      "end": 362.125,
       "regions": []
     },
     {
       "slide": "MPM-05A",
-      "start": 335.615,
-      "end": 381.607,
+      "start": 362.125,
+      "end": 406.7083333333333,
       "regions": []
     },
     {
       "slide": "MPM-19",
-      "start": 381.607,
-      "end": 455.871,
+      "start": 406.7083333333333,
+      "end": 484.9166666666667,
       "regions": []
     },
     {
       "slide": "MPM-20",
-      "start": 455.871,
-      "end": 496.535,
+      "start": 484.9166666666667,
+      "end": 526.125,
       "regions": [
         [
           53,
@@ -105,14 +98,14 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-21",
-      "start": 496.535,
-      "end": 542.956,
+      "start": 526.125,
+      "end": 572.875,
       "regions": []
     },
     {
       "slide": "MPM-33",
-      "start": 542.956,
-      "end": 589.065,
+      "start": 572.875,
+      "end": 618.5,
       "regions": [
         [
           53,
@@ -124,8 +117,8 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-23",
-      "start": 589.065,
-      "end": 655.718,
+      "start": 618.5,
+      "end": 686.875,
       "regions": [
         [
           5,
@@ -137,8 +130,8 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-22",
-      "start": 655.718,
-      "end": 711.4,
+      "start": 686.875,
+      "end": 744.9166666666666,
       "regions": [
         [
           5,
@@ -150,20 +143,20 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-34",
-      "start": 711.4,
-      "end": 762.173,
+      "start": 744.9166666666666,
+      "end": 794.625,
       "regions": []
     },
     {
       "slide": "MPM-35",
-      "start": 762.173,
-      "end": 819.949,
+      "start": 794.625,
+      "end": 855.8333333333334,
       "regions": []
     },
     {
       "slide": "MPM-36",
-      "start": 819.949,
-      "end": 896.145,
+      "start": 855.8333333333334,
+      "end": 937.75,
       "regions": [
         [
           5,
@@ -175,14 +168,14 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-37",
-      "start": 896.145,
-      "end": 935.229,
+      "start": 937.75,
+      "end": 978.7083333333334,
       "regions": []
     },
     {
       "slide": "MPM-38",
-      "start": 935.229,
-      "end": 991.322,
+      "start": 978.7083333333334,
+      "end": 1037.7916666666667,
       "regions": [
         [
           51,
@@ -194,8 +187,8 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-39",
-      "start": 991.322,
-      "end": 1060.084,
+      "start": 1037.7916666666667,
+      "end": 1108.7083333333333,
       "regions": [
         [
           64,
@@ -207,14 +200,14 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-40",
-      "start": 1060.084,
-      "end": 1099.14,
+      "start": 1108.7083333333333,
+      "end": 1153.0833333333333,
       "regions": []
     },
     {
       "slide": "MPM-41",
-      "start": 1099.14,
-      "end": 1130.444,
+      "start": 1153.0833333333333,
+      "end": 1188.125,
       "regions": [
         [
           51,
@@ -226,8 +219,8 @@ window.videoCaptionLayouts = {
     },
     {
       "slide": "MPM-42",
-      "start": 1130.444,
-      "end": 1167.316,
+      "start": 1188.125,
+      "end": 1227.0416666666667,
       "regions": []
     }
   ]
