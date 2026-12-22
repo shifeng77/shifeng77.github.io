@@ -181,6 +181,25 @@
             gap: 18px;
         }
 
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-row a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 4px;
+            font-weight: 600;
+        }
+
+        .contact-row a:hover {
+            text-decoration: underline;
+        }
+
         .email-pill {
             display: inline-flex;
             align-items: center;
@@ -329,7 +348,15 @@
             <div class="about-grid">
                 <p>Welcome! I am a PhD student in Mathematics at Cornell University, working under the supervision of Philippe Sosoe. My research focuses on probability theory and related topics.</p>
                 <p>Prior to starting my PhD, I completed my Bachelor's degree in Mathematics at University of Washington in 2023.</p>
-                <div class="email-pill">Email: sf599 (at) cornell.edu</div>
+                <div class="contact-row">
+                    <div class="email-pill">Email: sf599 (at) cornell.edu</div>
+                    <a href="https://www.youtube.com/@Shi_Feng77" target="_blank" rel="noopener noreferrer">
+                        <svg width="20" height="14" viewBox="0 0 20 14" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M4 0h12q4 0 4 4v6q0 4-4 4H4q-4 0-4-4V4q0-4 4-4ZM8 3.5v7L14 7Z"/>
+                        </svg>
+                        YouTube
+                    </a>
+                </div>
             </div>
         </section>
 
